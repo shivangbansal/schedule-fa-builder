@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "itr-deterministic-engine/schedule-fa.schema.json",
+  "title": "Schedule FA snapshot (canonical JSON as written to schedule-fa.json)",
+  "description": "Amounts are canonical decimal strings; dates are ISO 8601. Produced by schedule_fa_bridge.schedule_fa_snapshot_to_json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "a2_rows",
+    "a3_rows",
+    "blockers",
+    "calendar_year",
+    "complete",
+    "peak_valuation_policy",
+    "used_record_ids"
+  ],
+  "$defs": {
+    "amount": {
+      "type": "string",
+      "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "properties": {
+    "calendar_year": {
+      "type": "integer",
+      "minimum": 2000
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "peak_valuation_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "used_record_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "blocker_id",
+          "reason",
+          "requirement",
+          "resolution_kind",
+          "section",
+          "severity"
+        ],
+        "properties": {
+          "blocker_id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "requirement": {
+            "type": "string"
+          },
+          "resolution_kind": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "a2_rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "account_id",
+          "closing_balance",
+          "gross_amount_paid_credited",
+          "institution_name",
+          "nature_of_amount",
+          "opened_on",
+          "peak_balance",
+          "status"
+        ],
+        "properties": {
+          "account_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "opened_on": {
+            "$ref": "#/$defs/date"
+          },
+          "peak_balance": {
+            "$ref": "#/$defs/amount"
+          },
+          "closing_balance": {
+            "$ref": "#/$defs/amount"
+          },
+          "gross_amount_paid_credited": {
+            "$ref": "#/$defs/amount"
+          },
+          "nature_of_amount": {
+            "type": "string"
+          },
+          "institution_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "a3_rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "account_id",
+          "acquisition_date",
+          "closing_value",
+          "entity_id",
+          "gross_income",
+          "initial_value",
+          "nature_of_interest",
+          "peak_value",
+          "row_id",
+          "sale_proceeds",
+          "source_lot_ids"
+        ],
+        "properties": {
+          "row_id": {
+            "type": "string"
+          },
+          "account_id": {
+            "type": "string"
+          },
+          "entity_id": {
+            "type": "string"
+          },
+          "nature_of_interest": {
+            "type": "string"
+          },
+          "acquisition_date": {
+            "$ref": "#/$defs/date"
+          },
+          "source_lot_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "initial_value": {
+            "$ref": "#/$defs/amount"
+          },
+          "peak_value": {
+            "$ref": "#/$defs/amount"
+          },
+          "closing_value": {
+            "$ref": "#/$defs/amount"
+          },
+          "gross_income": {
+            "$ref": "#/$defs/amount"
+          },
+          "sale_proceeds": {
+            "$ref": "#/$defs/amount"
+          }
+        }
+      }
+    }
+  }
+}

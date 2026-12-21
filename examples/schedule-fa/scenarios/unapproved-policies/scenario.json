@@ -1,0 +1,11 @@
+{
+ "description": "Repository policy template (proposed, not approved): calculation is not attempted.",
+ "evidence_files": [
+  "inputs-synthetic/indmoney/indmoney-consolidated-sample.xlsx"
+ ],
+ "policies": null,
+ "account_facts": "inputs-synthetic/account-facts-indmoney-only.json",
+ "valuation_inputs": null,
+ "compare_filed": null,
+ "expected_exit": 3
+}

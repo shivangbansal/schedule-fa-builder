@@ -1,0 +1,11 @@
+{
+ "description": "Fidelity lots with a reviewed lot-account mapping but no market data: named blocker, nothing valued.",
+ "evidence_files": [
+  "inputs-synthetic/fidelity/fidelity-open-lots-sample.csv"
+ ],
+ "policies": "policies.yaml",
+ "account_facts": "inputs-synthetic/account-facts.json",
+ "valuation_inputs": null,
+ "compare_filed": null,
+ "expected_exit": 3
+}

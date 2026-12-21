@@ -1,0 +1,90 @@
+assessment_year: "2025-26"
+financial_year: "2024-25"
+schedule_fa_calendar_year: 2024
+
+authorities:
+  computation_law:
+    version: "income-tax-act-1961-finance-no2-2024"
+    source: "https://egazette.gov.in/WriteReadData/2024/256436.pdf"
+  form:
+    version: "itr2-ay2025-26-notification-43-2025"
+    source: "https://egazette.gov.in/WriteReadData/2025/262891.pdf"
+  schema:
+    version: "itr2-ay2025-26-v1.2"
+    source: "https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns"
+  validation:
+    version: "itr2-ay2025-26-v1.0"
+    source: "https://www.incometax.gov.in/iec/foportal/sites/default/files/2025-07/CBDT__e-Filing_ITR%202_Validation%20Rules_AY%202025-26_V1.0.pdf"
+
+new_regime:
+  standard_deduction: 75000
+  rebate_threshold: 700000
+  rebate_limit: 25000
+  rebate_marginal_relief: true
+  slabs:
+    - {lower: 0, upper: 300000, rate: 0}
+    - {lower: 300000, upper: 700000, rate: 0.05}
+    - {lower: 700000, upper: 1000000, rate: 0.10}
+    - {lower: 1000000, upper: 1200000, rate: 0.15}
+    - {lower: 1200000, upper: 1500000, rate: 0.20}
+    - {lower: 1500000, upper: null, rate: 0.30}
+
+old_regime:
+  standard_deduction: 50000
+  rebate_threshold: 500000
+  rebate_limit: 12500
+  rebate_marginal_relief: false
+  slabs:
+    - {lower: 0, upper: 250000, rate: 0}
+    - {lower: 250000, upper: 500000, rate: 0.05}
+    - {lower: 500000, upper: 1000000, rate: 0.20}
+    - {lower: 1000000, upper: null, rate: 0.30}
+
+capital_gains:
+  transition_date: "2024-07-23"
+  section_111a:
+    pre_transition_rate: 0.15
+    post_transition_rate: 0.20
+  section_112a:
+    pre_transition_rate: 0.10
+    post_transition_rate: 0.125
+    annual_exemption: 125000
+  section_112_foreign:
+    pre_transition_rate: 0.20
+    post_transition_rate: 0.125
+    holding_months: 24
+
+surcharge:
+  old_regime_bands:
+    - {threshold: 5000000, rate: 0.10}
+    - {threshold: 10000000, rate: 0.15}
+    - {threshold: 20000000, rate: 0.25}
+    - {threshold: 50000000, rate: 0.37}
+  new_regime_bands:
+    - {threshold: 5000000, rate: 0.10}
+    - {threshold: 10000000, rate: 0.15}
+    - {threshold: 20000000, rate: 0.25}
+  special_income_cap: 0.15
+
+cess_rate: 0.04
+schedule_al_threshold: 10000000
+special_basic_exemption_order: ["111A", "112-foreign", "112A"]
+
+advance_tax:
+  threshold: 10000
+  installments:
+    - {due: "06-15", target: 0.15, tolerance: 0.12, months: 3}
+    - {due: "09-15", target: 0.45, tolerance: 0.36, months: 3}
+    - {due: "12-15", target: 0.75, months: 3}
+    - {due: "03-15", target: 1.00, months: 1}
+  income_periods:
+    - "through-06-15"
+    - "06-16-to-09-15"
+    - "09-16-to-12-15"
+    - "12-16-to-03-15"
+    - "03-16-to-03-31"
+  proviso_categories:
+    - "capital-gain"
+    - "dividend"
+    - "first-pgbp"
+    - "winnings-2-24-ix"

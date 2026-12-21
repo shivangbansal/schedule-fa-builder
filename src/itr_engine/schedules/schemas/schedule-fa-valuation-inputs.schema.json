@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "itr-deterministic-engine/schedule-fa-valuation-inputs.schema.json",
+  "title": "Schedule FA valuation inputs for lot-based accounts",
+  "description": "Evidence-bound market data. Prices and FX series cite their public source; manual FX rates and dividends cite their source and reviewer. Amounts are decimal strings.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "max_lookback_days",
+    "fx",
+    "securities"
+  ],
+  "$defs": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "positive": {
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+)?$"
+    }
+  },
+  "properties": {
+    "version": {
+      "const": "schedule-fa-valuation-inputs-v1"
+    },
+    "max_lookback_days": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Longest allowed gap to the previous published price or FX rate (weekends, holidays)."
+    },
+    "fx": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "series",
+        "source",
+        "rates"
+      ],
+      "properties": {
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "series": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "rates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "rate"
+            ],
+            "properties": {
+              "date": {
+                "$ref": "#/$defs/date"
+              },
+              "rate": {
+                "$ref": "#/$defs/positive"
+              }
+            }
+          }
+        },
+        "manual_rates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "rate",
+              "source",
+              "reviewed_by",
+              "reviewed_at"
+            ],
+            "properties": {
+              "date": {
+                "$ref": "#/$defs/date"
+              },
+              "rate": {
+                "$ref": "#/$defs/positive"
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reviewed_by": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reviewed_at": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        },
+        "same_day_revised_dates": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "securities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "currency",
+          "dividend_source",
+          "dividends",
+          "dividends_reviewed_at",
+          "dividends_reviewed_by",
+          "exchange_holidays",
+          "exchange_holidays_source",
+          "price_source",
+          "prices",
+          "security_id"
+        ],
+        "properties": {
+          "security_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "price_source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "price_source_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "prices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "date",
+                "close",
+                "high"
+              ],
+              "properties": {
+                "date": {
+                  "$ref": "#/$defs/date"
+                },
+                "close": {
+                  "$ref": "#/$defs/positive"
+                },
+                "high": {
+                  "$ref": "#/$defs/positive"
+                }
+              }
+            }
+          },
+          "dividends": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "ex_date",
+                "pay_date",
+                "per_share"
+              ],
+              "properties": {
+                "ex_date": {
+                  "$ref": "#/$defs/date"
+                },
+                "pay_date": {
+                  "$ref": "#/$defs/date"
+                },
+                "per_share": {
+                  "$ref": "#/$defs/positive"
+                }
+              }
+            }
+          },
+          "dividend_source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dividends_reviewed_by": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dividends_reviewed_at": {
+            "$ref": "#/$defs/date"
+          },
+          "exchange_holidays": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/date"
+            },
+            "description": "Full-day exchange closures in the calendar year; every other weekday must have a price."
+          },
+          "exchange_holidays_source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "no_dividends_declared": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

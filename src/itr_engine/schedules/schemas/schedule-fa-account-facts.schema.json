@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "itr-deterministic-engine/schedule-fa-account-facts.schema.json",
+  "title": "Schedule FA reviewed account facts",
+  "description": "Typed operator input for foreign-account facts the evidence does not state. Facts the source states (for example INDMoney A2 status and opening date) may be omitted; when both state a fact they must agree. Never include account numbers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "accounts"
+  ],
+  "$defs": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "amount": {
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+)?$"
+    }
+  },
+  "properties": {
+    "version": {
+      "enum": [
+        "schedule-fa-account-facts-v1",
+        "schedule-fa-account-facts-v2"
+      ]
+    },
+    "accounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "account_id",
+          "source",
+          "reviewed_by",
+          "reviewed_at"
+        ],
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Account identity: 'indmoney' for INDMoney rows, the lot account id (for example 'fidelity') for broker lots, or the country code for legacy rows."
+          },
+          "opened_on": {
+            "$ref": "#/$defs/date"
+          },
+          "closed_on": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "OWNER",
+              "BENEFICIAL_OWNER",
+              "BENEFICIARY"
+            ]
+          },
+          "nature_of_amount": {
+            "enum": [
+              "I",
+              "D",
+              "S",
+              "O",
+              "N"
+            ]
+          },
+          "institution_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nature_of_entity": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ITR A3 'Nature of entity' for rows whose source does not state one."
+          },
+          "nature_of_entity_map": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Source label -> ITR 'Nature of entity' text, e.g. {\"ETF\": \"Listed ETF units\"}."
+          },
+          "lots": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "disposals_in_year",
+              "entity_name",
+              "export_sha256",
+              "nature_of_entity",
+              "security_id",
+              "year_end_quantity"
+            ],
+            "properties": {
+              "security_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "entity_name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "nature_of_entity": {
+                "type": "string",
+                "minLength": 1
+              },
+              "disposals_in_year": {
+                "enum": [
+                  "none",
+                  "some"
+                ]
+              },
+              "export_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "description": "SHA-256 of the open-lots export this account's lots come from (shasum -a 256 <file>)."
+              },
+              "year_end_quantity": {
+                "type": "string",
+                "pattern": "^[0-9]+(\\.[0-9]+)?$",
+                "description": "Shares held on 31 December per the account statement, at the statement's precision."
+              }
+            }
+          },
+          "a2": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "method"
+            ],
+            "properties": {
+              "method": {
+                "enum": [
+                  "derived-from-lots",
+                  "typed"
+                ]
+              },
+              "peak_balance": {
+                "$ref": "#/$defs/amount"
+              },
+              "closing_balance": {
+                "$ref": "#/$defs/amount"
+              },
+              "gross_amount_paid_credited": {
+                "$ref": "#/$defs/amount"
+              },
+              "basis": {
+                "type": "string",
+                "minLength": 1
+              },
+              "below_holdings_accepted": {
+                "type": "boolean"
+              }
+            },
+            "if": {
+              "properties": {
+                "method": {
+                  "const": "typed"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "peak_balance",
+                "closing_balance",
+                "gross_amount_paid_credited",
+                "basis"
+              ]
+            }
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Document and locator the facts were read from."
+          },
+          "reviewed_by": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reviewed_at": {
+            "$ref": "#/$defs/date"
+          }
+        }
+      }
+    }
+  }
+}

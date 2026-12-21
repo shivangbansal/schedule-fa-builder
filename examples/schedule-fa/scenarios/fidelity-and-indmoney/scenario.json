@@ -1,0 +1,12 @@
+{
+ "description": "Fidelity open lots valued from evidence-bound prices, FX, and dividends plus INDMoney rows; compared with a synthetic filed return whose Fidelity A2 used a month-end peak.",
+ "evidence_files": [
+  "inputs-synthetic/indmoney/indmoney-consolidated-sample.xlsx",
+  "inputs-synthetic/fidelity/fidelity-open-lots-sample.csv"
+ ],
+ "policies": "policies.yaml",
+ "account_facts": "inputs-synthetic/account-facts.json",
+ "valuation_inputs": "inputs-synthetic/valuation-inputs.json",
+ "compare_filed": "inputs-synthetic/filed-itr2-sample.json",
+ "expected_exit": 0
+}

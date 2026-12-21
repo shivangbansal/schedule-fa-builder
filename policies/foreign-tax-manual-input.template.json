@@ -1,0 +1,20 @@
+{
+  "version": "foreign-tax-manual-input-v1",
+  "assessment_year": "YYYY-YY",
+  "entries": [
+    {
+      "source_id": "stable-private-source-id",
+      "evidence_id": "evidence:pdf:sha256",
+      "source_locator": "page:1,box:2+7a",
+      "country_code": "US",
+      "income_component": "dividend",
+      "gross_income_inr": "REQUIRED",
+      "actual_foreign_tax_inr": "REQUIRED",
+      "treaty_rate": "REQUIRED",
+      "income_article": "Article 10",
+      "relief_article": "Article 25",
+      "reviewed_by": "human-reviewer",
+      "reviewed_at": "YYYY-MM-DD"
+    }
+  ]
+}

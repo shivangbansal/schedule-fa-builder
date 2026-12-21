@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "itr-deterministic-engine/schedule-report.schema.json",
+  "title": "Schedule build report (all schedules)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifacts",
+    "assessment_year",
+    "blockers",
+    "blockers_by_resolution_kind",
+    "blocking_count",
+    "calculation_attempted",
+    "evidence",
+    "filed_comparison",
+    "out_of_scope",
+    "policies",
+    "policy_source",
+    "review_checks",
+    "review_required",
+    "schedule_id",
+    "status",
+    "summary",
+    "title",
+    "typed_inputs"
+  ],
+  "$defs": {
+    "resolutionKind": {
+      "enum": [
+        "new-parser",
+        "manual-data-entry",
+        "new-source-evidence",
+        "human-decision",
+        "policy-approval",
+        "human-review"
+      ]
+    }
+  },
+  "properties": {
+    "schedule_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assessment_year": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}$"
+    },
+    "status": {
+      "enum": [
+        "complete",
+        "blocked"
+      ]
+    },
+    "calculation_attempted": {
+      "type": "boolean"
+    },
+    "blocking_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "blocker_id",
+          "origin",
+          "reason",
+          "requirement",
+          "resolution_kind",
+          "section",
+          "severity"
+        ],
+        "properties": {
+          "blocker_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "origin": {
+            "enum": [
+              "schedule",
+              "policy",
+              "upstream"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "requirement": {
+            "type": "string"
+          },
+          "resolution_kind": {
+            "$ref": "#/$defs/resolutionKind"
+          },
+          "section": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "blocking",
+              "warning"
+            ]
+          },
+          "upstream_severity": {
+            "enum": [
+              "blocking",
+              "warning"
+            ]
+          }
+        }
+      }
+    },
+    "blockers_by_resolution_kind": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/resolutionKind"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "out_of_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "open_reconciliations",
+        "upstream_blockers"
+      ],
+      "properties": {
+        "open_reconciliations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "upstream_blockers": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "policies": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "approved",
+              "not-approved"
+            ]
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "policy_source": {
+      "enum": [
+        "explicit",
+        "template"
+      ]
+    },
+    "typed_inputs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "provided",
+          "source"
+        ],
+        "properties": {
+          "provided": {
+            "type": "boolean"
+          },
+          "source": {
+            "enum": [
+              "explicit",
+              "absent"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "accessibility",
+          "contributions",
+          "evidence_id",
+          "source_type"
+        ],
+        "properties": {
+          "accessibility": {
+            "type": "string"
+          },
+          "contributions": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_type": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "filename",
+          "sha256"
+        ],
+        "properties": {
+          "filename": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "review_checks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "review_required": {
+      "type": "boolean"
+    },
+    "filed_comparison": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "type": [
+          "boolean",
+          "integer",
+          "string"
+        ]
+      }
+    }
+  }
+}

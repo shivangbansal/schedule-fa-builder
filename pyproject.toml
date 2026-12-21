@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "itr-deterministic-engine"
+version = "0.1.0"
+description = "Deterministic, evidence-first Indian ITR preparation engine"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "jsonschema==4.25.1",
+  "openpyxl==3.1.5",
+  "pdfplumber==0.11.8",
+  "PyYAML==6.0.3",
+  "xlrd==2.0.2",
+]
+
+[project.scripts]
+itr = "itr_engine.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"itr_engine.schedules" = ["schemas/*.json"]
+
+[tool.setuptools.data-files]
+"share/itr-deterministic-engine/rules" = ["rules/ay_*.yaml"]
+"share/itr-deterministic-engine/policies" = [
+  "policies/template.yaml",
+]

@@ -1,0 +1,12 @@
+{
+ "description": "Typed Fidelity A2 balances below the evidence-valued holdings: blocked for an explicit human decision.",
+ "evidence_files": [
+  "inputs-synthetic/indmoney/indmoney-consolidated-sample.xlsx",
+  "inputs-synthetic/fidelity/fidelity-open-lots-sample.csv"
+ ],
+ "policies": "policies.yaml",
+ "account_facts": "inputs-synthetic/account-facts-typed-a2-below-holdings.json",
+ "valuation_inputs": "inputs-synthetic/valuation-inputs.json",
+ "compare_filed": null,
+ "expected_exit": 3
+}

@@ -1,0 +1,34 @@
+# SYNTHETIC SAMPLE. Approves only the Schedule FA decisions for the example scenarios.
+# A real run needs its own reviewed decisions; never reuse these approvals.
+version: policy:schedule-fa-sample-v2
+decisions:
+  - decision_id: fa-peak-policy
+    status: approved
+    value: closing-price
+    rationale: Sample approval for the synthetic Schedule FA example.
+    approver: sample-reviewer
+    approved_at: "2026-07-01"
+    ay_scope: ["2026-27"]
+    evidence_refs: ["inputs-synthetic"]
+    alternatives: ["intraday-high"]
+    review_trigger: Any real taxpayer run.
+  - decision_id: fa-a3-mapping
+    status: approved
+    value: lot-ledger-reversible-aggregation
+    rationale: Sample approval for the synthetic Schedule FA example.
+    approver: sample-reviewer
+    approved_at: "2026-07-01"
+    ay_scope: ["2026-27"]
+    evidence_refs: ["inputs-synthetic"]
+    alternatives: ["one-row-per-lot"]
+    review_trigger: Any real taxpayer run.
+  - decision_id: fa-dividend-entitlement
+    status: approved
+    value: on-or-before-ex-date
+    rationale: Sample approval; shares credited on or before the ex-date are treated as entitled.
+    approver: sample-reviewer
+    approved_at: "2026-07-01"
+    ay_scope: ["2026-27"]
+    evidence_refs: ["inputs-synthetic"]
+    alternatives: ["before-ex-date"]
+    review_trigger: Any real taxpayer run.

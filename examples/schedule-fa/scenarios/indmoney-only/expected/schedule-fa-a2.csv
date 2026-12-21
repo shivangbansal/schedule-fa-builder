@@ -1,0 +1,2 @@
+account_id,institution_name,status,opened_on,peak_balance,closing_balance,gross_amount_paid_credited,nature_of_amount,source,provenance
+indmoney,Example Custodian LLC,BENEFICIAL_OWNER,2024-04-16,250000,180000,1500,I,schedule-fa-bridge,"evidence:zip-container:831391b19d0a2b639e02da4d7d3a7016e7ac3910f8291d4c074ef4f30db02d9c@sheet:Schedule FA,row:12;account_facts=account-facts#/accounts/0"

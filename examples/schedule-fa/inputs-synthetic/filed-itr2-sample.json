@@ -1,0 +1,97 @@
+{
+ "ITR": {
+  "ITR2": {
+   "ScheduleFA": {
+    "DtlsForeignCustodialAcc": [
+     {
+      "AccOpenDate": "2023-03-15",
+      "AccountNumber": "SYNTHETIC",
+      "ClosingBalance": 131887,
+      "CountryCodeExcludingIndia": "2",
+      "CountryName": "UNITED STATES OF AMERICA",
+      "FinancialInstAddress": "SYNTHETIC",
+      "FinancialInstName": "Example Stock Plan Custodian",
+      "GrossAmtPaidCredited": 1893,
+      "NatureOfAmount": "D",
+      "PeakBalanceDuringPeriod": 149434,
+      "Status": "BENEFICIAL_OWNER",
+      "ZipCode": "00000"
+     },
+     {
+      "AccOpenDate": "2024-04-16",
+      "AccountNumber": "SYNTHETIC",
+      "ClosingBalance": 180000,
+      "CountryCodeExcludingIndia": "2",
+      "CountryName": "UNITED STATES OF AMERICA",
+      "FinancialInstAddress": "SYNTHETIC",
+      "FinancialInstName": "Example Custodian LLC",
+      "GrossAmtPaidCredited": 1500,
+      "NatureOfAmount": "I",
+      "PeakBalanceDuringPeriod": 250000,
+      "Status": "BENEFICIAL_OWNER",
+      "ZipCode": "00000"
+     }
+    ],
+    "DtlsForeignEquityDebtInterest": [
+     {
+      "AddressOfEntity": "SYNTHETIC",
+      "ClosingBalance": 0,
+      "CountryCodeExcludingIndia": "2",
+      "CountryName": "UNITED STATES OF AMERICA",
+      "InitialValOfInvstmnt": 50000,
+      "InterestAcquiringDate": "2025-02-10",
+      "NameOfEntity": "Example Bond ETF",
+      "NatureOfEntity": "Listed ETF units",
+      "PeakBalanceDuringPeriod": 62000,
+      "TotGrossAmtPaidCredited": 300,
+      "TotGrossProceeds": 61000,
+      "ZipCode": "00000"
+     },
+     {
+      "AddressOfEntity": "SYNTHETIC",
+      "ClosingBalance": 130000,
+      "CountryCodeExcludingIndia": "2",
+      "CountryName": "UNITED STATES OF AMERICA",
+      "InitialValOfInvstmnt": 100000,
+      "InterestAcquiringDate": "2024-05-15",
+      "NameOfEntity": "Example Global Equity ETF",
+      "NatureOfEntity": "Listed ETF units",
+      "PeakBalanceDuringPeriod": 145000,
+      "TotGrossAmtPaidCredited": 2000,
+      "TotGrossProceeds": 0,
+      "ZipCode": "00000"
+     },
+     {
+      "AddressOfEntity": "SYNTHETIC",
+      "ClosingBalance": 94205,
+      "CountryCodeExcludingIndia": "2",
+      "CountryName": "UNITED STATES OF AMERICA",
+      "InitialValOfInvstmnt": 82100,
+      "InterestAcquiringDate": "2023-03-15",
+      "NameOfEntity": "Example Corporation",
+      "NatureOfEntity": "Listed equity shares",
+      "PeakBalanceDuringPeriod": 109825,
+      "TotGrossAmtPaidCredited": 1710,
+      "TotGrossProceeds": 0,
+      "ZipCode": "00000"
+     },
+     {
+      "AddressOfEntity": "SYNTHETIC",
+      "ClosingBalance": 37682,
+      "CountryCodeExcludingIndia": "2",
+      "CountryName": "UNITED STATES OF AMERICA",
+      "InitialValOfInvstmnt": 43238,
+      "InterestAcquiringDate": "2025-09-15",
+      "NameOfEntity": "Example Corporation",
+      "NatureOfEntity": "Listed equity shares",
+      "PeakBalanceDuringPeriod": 43930,
+      "TotGrossAmtPaidCredited": 183,
+      "TotGrossProceeds": 0,
+      "ZipCode": "00000"
+     }
+    ]
+   }
+  }
+ },
+ "_comment": "SYNTHETIC filed ITR-2 Schedule FA for the compare-filed example. Equals the engine output except the Fidelity A2 peak, which uses a lower month-end value."
+}

@@ -1,0 +1,11 @@
+{
+ "description": "INDMoney Schedule FA sheet in the real vendor layout: status, opening date, and amounts come from the source; complete A2/A3.",
+ "evidence_files": [
+  "inputs-synthetic/indmoney/indmoney-consolidated-sample.xlsx"
+ ],
+ "policies": "policies.yaml",
+ "account_facts": "inputs-synthetic/account-facts-indmoney-only.json",
+ "valuation_inputs": null,
+ "compare_filed": null,
+ "expected_exit": 0
+}

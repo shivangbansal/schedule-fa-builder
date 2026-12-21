@@ -1,0 +1,36 @@
+{
+ "accounts": [
+  {
+   "account_id": "indmoney",
+   "nature_of_entity_map": {
+    "ETF": "Listed ETF units"
+   },
+   "reviewed_at": "2026-07-01",
+   "reviewed_by": "sample-reviewer",
+   "source": "SYNTHETIC: INDMoney Schedule FA sheet states status, opening date, and amounts; only the nature label mapping is typed"
+  },
+  {
+   "a2": {
+    "method": "derived-from-lots"
+   },
+   "account_id": "fidelity",
+   "closed_on": null,
+   "institution_name": "Example Stock Plan Custodian",
+   "lots": {
+    "disposals_in_year": "none",
+    "entity_name": "Example Corporation",
+    "export_sha256": "7abbdc1fe440164d939d5b7a37705193ea5d2ae8c00ca36aefedeb44f67d97af",
+    "nature_of_entity": "Listed equity shares",
+    "security_id": "EXAMPLECO",
+    "year_end_quantity": "14"
+   },
+   "nature_of_amount": "D",
+   "opened_on": "2023-03-15",
+   "reviewed_at": "2026-07-01",
+   "reviewed_by": "sample-reviewer",
+   "source": "SYNTHETIC: example account statement as on 31 December, page 1",
+   "status": "BENEFICIAL_OWNER"
+  }
+ ],
+ "version": "schedule-fa-account-facts-v2"
+}

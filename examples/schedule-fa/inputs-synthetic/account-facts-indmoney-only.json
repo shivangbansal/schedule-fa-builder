@@ -1,0 +1,14 @@
+{
+ "accounts": [
+  {
+   "account_id": "indmoney",
+   "nature_of_entity_map": {
+    "ETF": "Listed ETF units"
+   },
+   "reviewed_at": "2026-07-01",
+   "reviewed_by": "sample-reviewer",
+   "source": "SYNTHETIC: INDMoney Schedule FA sheet states status, opening date, and amounts; only the nature label mapping is typed"
+  }
+ ],
+ "version": "schedule-fa-account-facts-v2"
+}
